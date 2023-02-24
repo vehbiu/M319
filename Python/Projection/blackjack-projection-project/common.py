@@ -2,16 +2,16 @@ from random import shuffle
 from typing import List, Tuple
 
 class Ranks:
-    ACE: str = "Ace"
-    JACK: str = "Jack"
-    QUEEN: str = "Queen"
-    KING: str = "King"
+    ACE: str = "ace"
+    JACK: str = "jack"
+    QUEEN: str = "queen"
+    KING: str = "king"
 
 class Suits:
-    HEARTS: str = "Hearts"
-    DIAMONDS: str = "Diamonds"
-    SPADES: str = "Spades"
-    CLUBS: str = "Clubs"
+    HEARTS: str = "hearts"
+    DIAMONDS: str = "diamonds"
+    SPADES: str = "spades"
+    CLUBS: str = "clubs"
 
 class Card:
     def __init__(self, rank: str, suit: str) -> None:
@@ -19,11 +19,13 @@ class Card:
         self.suit = suit
         self.value = self.get_blackjack_value()
 
-    def get_blackjack_value(self) -> int:
+    def get_blackjack_value(self, ace_value: int = None) -> int:
+        if ace_value is None:
+            ace_value = 11
         if self.rank in (Ranks.JACK, Ranks.QUEEN, Ranks.KING):
             return 10
         elif self.rank == Ranks.ACE:
-            return 11
+            return 14
         return int(self.rank)
 
     def __repr__(self) -> str:
@@ -33,7 +35,7 @@ class Card:
 def make_deck() -> List[Card]:
     suits: Tuple[str] = (Suits.HEARTS, Suits.DIAMONDS, Suits.SPADES, Suits.CLUBS)
     ranks: Tuple[str] = (
-        "Ace", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King")
+        Ranks.ACE, "2", "3", "4", "5", "6", "7", "8", "9", "10", Ranks.JACK, Ranks.QUEEN, Ranks.KING)
     deck: List[Card] = []
     for suit in suits:
         for rank in ranks:
